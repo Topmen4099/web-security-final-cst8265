@@ -1,5 +1,5 @@
 <?php
-$conn = new mysqli("localhost", "root", "", "insecure_banking_db");
+$conn = new mysqli("localhost", "root", "root", "insecure_banking_db");
 
 $username = $_POST['username'];
 $email = $_POST['email'];
