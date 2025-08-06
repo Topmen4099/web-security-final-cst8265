@@ -5,16 +5,32 @@ if (!isset($_SESSION['user_id'])) {
     exit;
 }
 ?>
-
 <!DOCTYPE html>
-<html>
-<head><title>Secure Deposit</title></head>
-<body>
-<h2>Deposit Money (Secure)</h2>
-<form method="POST" action="process_deposit.php">
-    Amount: <input type="number" step="0.01" name="amount" required><br>
-    <button type="submit">Deposit</button>
-</form>
-<a href="../index.php">Back to Dashboard</a>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Secure Deposit</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+    <div class="container mt-5">
+        <h1 class="text-center mb-4 text-success">Secure Deposit</h1>
+        <form method="POST" action="process_deposit.php">
+            <div class="mb-3">
+                <label for="amount" class="form-label">Amount</label>
+                <input
+                    type="number"
+                    step="0.01"
+                    class="form-control"
+                    id="amount"
+                    name="amount"
+                    placeholder="Enter amount to deposit"
+                    required
+                >
+            </div>
+            <button type="submit" class="btn btn-success">Deposit</button>
+        </form>
+        <a href="../index.php" class="btn btn-link mt-3">Back to Dashboard</a>
+    </div>
 </body>
 </html>

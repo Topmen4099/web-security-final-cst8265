@@ -7,7 +7,7 @@
 </head>
 <body class="bg-light">
   <div class="container mt-5">
-    <h2 class="text-danger">Insecure Registration</h2>
+    <h1 class="text-danger text-center">Insecure Registration</h1>
     <form action="process_register.php" method="POST">
       <div class="mb-3">
         <input type="text" name="username" class="form-control" placeholder="Username" required />
