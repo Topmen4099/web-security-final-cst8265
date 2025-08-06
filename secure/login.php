@@ -1,4 +1,12 @@
 <?php
+// Initialize variables
+$email = "";
+
+// Check if the form was submitted
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    // Sanitize user input to prevent XSS
+    $email = htmlspecialchars($_POST['email'], ENT_QUOTES, 'UTF-8');
+}
 ?>
 <!-- SECURE LOGIN -->
 <!-- No XSS -->
@@ -12,6 +20,10 @@
 <body class="bg-light">
     <div class="container mt-5">
         <h1 class="text-center mb-4 text-success">Secure Login</h1>
+        <?php if (!empty($email)): ?>
+            <p class="text-success">Welcome back, <?= $email ?>!</p>
+        <?php endif; ?>
+        <!-- Form with action pointing to the same file -->
         <form action="process_login.php" method="post">
             <div class="mb-3">
                 <label for="email" class="form-label">Email address</label>
