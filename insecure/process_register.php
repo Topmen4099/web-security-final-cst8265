@@ -1,13 +1,20 @@
 <?php
-$conn = new mysqli("localhost", "root", "", "bank");
+$conn = new mysqli("localhost", "root", "", "insecure_banking_db");
 
 $username = $_POST['username'];
-$password = $_POST['password']; // No hashing!
+$email = $_POST['email'];
+$password = $_POST['password']; // STORED IN PLAINTEXT 😱
 
-$sql = "INSERT INTO users (username, password) VALUES ('$username', '$password')";
+// Insert into users
+$sql = "INSERT INTO users (username, email, password) VALUES ('$username', '$email', '$password')";
 if ($conn->query($sql)) {
+    $userId = $conn->insert_id;
+
+    // Create default account with $0 balance
+    $conn->query("INSERT INTO accounts (user_id, balance) VALUES ($userId, 0)");
+
     echo "<p>✅ Insecure registration successful!</p><a href='login.php'>Go to Login</a>";
 } else {
-    echo "<p>❌ Error: " . $conn->error . "</p>";
+    echo "<p>❌ Registration failed: " . $conn->error . "</p>";
 }
 ?>
