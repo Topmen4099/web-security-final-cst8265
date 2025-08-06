@@ -20,6 +20,10 @@ if ($receiverUsername === '') {
     die("Receiver username required.");
 }
 
+if ($receiverUsername === $_SESSION['username']) {
+    die("You can't transfer money to yourself.");
+}
+
 $pdo = getDBConnection();
 $senderId = $_SESSION['user_id'];
 
@@ -54,6 +58,10 @@ try {
     // Log transaction
     $stmt = $pdo->prepare("INSERT INTO transactions (sender_id, receiver_id, type, amount) VALUES (:sender_id, :receiver_id, 'transfer', :amount)");
     $stmt->execute([':sender_id' => $senderId, ':receiver_id' => $receiverId, ':amount' => $amount]);
+
+		// Log transaction
+		$stmt = $pdo->prepare("INSERT INTO transactions (sender_id, receiver_id, type, amount) VALUES (:sender_id, :receiver_id, 'transfer', :amount)");
+		$stmt->execute([':sender_id' => $senderId, ':receiver_id' => $receiverId, ':amount' => $amount]);
 
     $pdo->commit();
 

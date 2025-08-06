@@ -1,5 +1,6 @@
 <?php
-$conn = new mysqli("localhost", "root", "root", "insecure_banking_db");
+// Password:
+$conn = new mysqli("localhost", "root", "1234", "insecure_banking_db");
 
 // Check connection
 if ($conn->connect_error) {

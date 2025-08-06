@@ -33,3 +33,12 @@ CREATE TABLE transactions (
 	FOREIGN KEY (sender_id) REFERENCES users(id) ON DELETE SET NULL,
 	FOREIGN KEY (receiver_id) REFERENCES users(id) ON DELETE CASCADE
 );
+
+-- By creating audit logs, we can keep track of the user actions and track malicious actions.
+CREATE TABLE audit_logs (
+	id INT AUTO_INCREMENT PRIMARY KEY,
+	user_id INT,
+	action VARCHAR(100) NOT NULL,
+	created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+	FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE SET NULL
+);
