@@ -1,3 +1,7 @@
+<?php
+?>
+<!-- INSECURE LOGIN -->
+<!-- Has XSS -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -7,13 +11,29 @@
 </head>
 <body class="bg-light">
   <div class="container mt-5">
-    <h2 class="text-danger">Insecure Login</h2>
+    <h1 class="text-center mb-4 text-danger">Insecure Login</h1>
     <form action="process_login.php" method="POST">
       <div class="mb-3">
-        <input type="text" name="username" class="form-control" placeholder="Username" required />
+        <label for="username" class="form-label">Username</label>
+        <input
+          type="text"
+          id="username"
+          name="username"
+          class="form-control"
+          placeholder="Enter username"
+          required
+        />
       </div>
       <div class="mb-3">
-        <input type="password" name="password" class="form-control" placeholder="Password" required />
+        <label for="password" class="form-label">Password</label>
+        <input
+          type="password"
+          id="password"
+          name="password"
+          class="form-control"
+          placeholder="Enter password"
+          required
+        />
       </div>
       <button type="submit" class="btn btn-danger">Login</button>
     </form>
