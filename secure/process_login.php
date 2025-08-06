@@ -22,6 +22,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $_SESSION['username'] = $user['username'];
         echo "Login successful! Welcome, " . htmlspecialchars($user['username']) . ".";
         // redirect to dashboard or home
+        echo "<br>";
+        echo "<a href='../index.php'>Back to Dashboard</a>";
     } else {
         echo "Invalid email or password.";
     }

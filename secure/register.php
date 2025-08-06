@@ -1,19 +1,30 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Register</title>
+  <meta charset="UTF-8">
+  <title>Secure Register</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 </head>
-<body>
-    <h2>User Registration</h2>
-    <form method="post" action="process_register.php">
-        <label>Username:</label><br>
-        <input type="text" name="username" required><br>
-        <label>Email:</label><br>
-        <input type="email" name="email" required><br>
-        <label>Password:</label><br>
-        <input type="password" name="password" required><br><br>
-        <input type="submit" value="Register">
+<body class="bg-light">
+  <div class="container mt-5">
+    <h2 class="text-success">Secure Registration</h2>
+    <form action="process_register.php" method="POST">
+      <div class="mb-3">
+        <input type="text" name="username" class="form-control" placeholder="Username" required />
+      </div>
+      <div class="mb-3">
+        <input type="email" name="email" class="form-control" placeholder="Email" required />
+      </div>
+      <div class="mb-3">
+        <input type="password" name="password" class="form-control" placeholder="Password" required />
+      </div>
+      <button type="submit" class="btn btn-success">Register</button>
     </form>
-    <p>Already have an account? <a href="login.php">Login</a></p>
+    <p class="mt-3">
+      Already have an account?
+      <a href="login.php" class="text-decoration-none">Login</a>
+    </p>
+    <a href="/index.php" class="btn btn-link mt-2">Back to Home</a>
+  </div>
 </body>
 </html>

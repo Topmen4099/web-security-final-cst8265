@@ -1,7 +1,6 @@
 <?php
 ?>
 <!-- INSECURE LOGIN -->
-<!-- Has XSS -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -37,6 +36,10 @@
       </div>
       <button type="submit" class="btn btn-danger">Login</button>
     </form>
+    <p class="mt-3">
+            Don't have an account?
+            <a href="register.php">Register here</a>
+        </p>
     <a href="/index.php" class="btn btn-link mt-3">Back to Home</a>
   </div>
 </body>

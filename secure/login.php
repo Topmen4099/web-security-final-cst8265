@@ -9,7 +9,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 ?>
 <!-- SECURE LOGIN -->
-<!-- No XSS -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -53,6 +52,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             Don't have an account?
             <a href="register.php">Register here</a>
         </p>
+        <a href="/index.php" class="btn btn-link mt-3">Back to Home</a>
     </div>
 </body>
 </html>

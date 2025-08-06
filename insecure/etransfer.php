@@ -11,5 +11,7 @@
     <button type="submit">Send</button>
 </form>
 <a href="login.php">Back to Login</a>
+<br>
+<a href="../index.php">Back to Dashboard</a>
 </body>
 </html>
