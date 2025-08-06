@@ -20,7 +20,11 @@
       </div>
       <button type="submit" class="btn btn-danger">Register</button>
     </form>
-    <a href="/index.php" class="btn btn-link mt-3">Back to Home</a>
+    <p class="mt-3">
+      Already have an account?
+      <a href="login.php" class="text-decoration-none">Login</a>
+    </p>
+    <a href="/index.php" class="btn btn-link mt-2">Back to Home</a>
   </div>
 </body>
 </html>
