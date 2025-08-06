@@ -13,18 +13,43 @@ $password = $_POST['password'];
 // Dangerous (intentionally for testing)
 $sql = "SELECT * FROM users WHERE username = '$username' AND password = '$password'";
 $result = $conn->query($sql);
+?>
 
-// Output the query so you can see the injection working
-echo "<p><strong>Executed SQL:</strong> <code>$sql</code></p>";
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Insecure Login Result</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+    <div class="container mt-5">
+        <h1 class="text-center mb-4 text-danger">Insecure Login Result</h1>
 
-if ($result && $result->num_rows > 0) {
-    echo "<p class='text-success'>✅ Insecure login successful! Welcome, <strong>$username</strong></p>";
-    echo "<a href='deposit.php?username=$username'>Deposit</a> | ";
-    echo "<a href='etransfer.php?username=$username'>E-Transfer</a>";
-} else {
-    echo "<p class='text-danger'>❌ Invalid login.</p>";
-    echo "<p><a href='login.php'>Try again</a></p>";
-}
+        <div class="mb-3">
+            <p><strong>Executed SQL:</strong> <code><?= htmlspecialchars($sql) ?></code></p>
+        </div>
 
+        <?php if ($result && $result->num_rows > 0): ?>
+            <div class="alert alert-success">
+                ✅ Insecure login successful! Welcome, <strong><?= htmlspecialchars($username) ?></strong>
+            </div>
+            <div class="d-flex gap-2">
+                <a href="deposit.php?username=<?= urlencode($username) ?>" class="btn btn-primary">Deposit</a>
+                <a href="etransfer.php?username=<?= urlencode($username) ?>" class="btn btn-warning">E-Transfer</a>
+                <a href="../index.php" class="btn btn-secondary">Back to Dashboard</a>
+            </div>
+        <?php else: ?>
+            <div class="alert alert-danger">
+                ❌ Invalid login.
+            </div>
+            <a href="login.php" class="btn btn-outline-danger">Try Again</a>
+        <?php endif; ?>
+
+    </div>
+</body>
+</html>
+
+<?php
 $conn->close();
 ?>

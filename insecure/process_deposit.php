@@ -1,6 +1,6 @@
 <?php
 // Password:
-$conn = new mysqli("localhost", "root", "1234", "insecure_banking_db");
+$conn = new mysqli("127.0.0.1", "root", "CST8250!", "insecure_banking_db");
 
 $username = $_POST['username'];
 $amount = floatval($_POST['amount']);
