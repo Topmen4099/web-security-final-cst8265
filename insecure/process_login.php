@@ -27,12 +27,12 @@ $result = $conn->query($sql);
         <h1 class="text-center mb-4 text-danger">Insecure Login Result</h1>
 
         <div class="mb-3">
-            <p><strong>Executed SQL:</strong> <code><?= htmlspecialchars($sql) ?></code></p>
+            <p><strong>Executed SQL:</strong> <code><?= $sql ?></code></p>
         </div>
 
         <?php if ($result && $result->num_rows > 0): ?>
             <div class="alert alert-success">
-                ✅ Insecure login successful! Welcome, <strong><?= htmlspecialchars($username) ?></strong>
+                ✅ Insecure login successful! Welcome, <strong><?= $username ?></strong>
             </div>
             <div class="d-flex gap-2">
                 <a href="deposit.php?username=<?= urlencode($username) ?>" class="btn btn-primary">Deposit</a>
